@@ -359,3 +359,31 @@ footer a:hover{color:var(--sun)}
 .bullets li::before{content:"";position:absolute;left:0;top:.5em;width:.75em;height:.75em;border-radius:99px;
   background:var(--sun)}
 .cat-done{display:inline-flex;align-items:center;gap:.35em;font-size:.78rem;font-weight:700;color:#1D7A46;text-transform:uppercase;letter-spacing:.04em}
+/* ============ Articulo (historia completa) ============ */
+.article-head{background:var(--ink);color:#fff;padding:clamp(1.6rem,4vw,2.6rem) 0 clamp(2rem,5vw,3rem)}
+.crumbs{font-size:.82rem;color:#8AA0BC;margin-bottom:1rem}
+.crumbs a{color:#B9C8DC;text-decoration:none}
+.crumbs a:hover{color:var(--sun)}
+.cat-big{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sun);border:1px solid rgba(242,166,28,.5);border-radius:99px;padding:.3em 1em;margin-bottom:1rem}
+.article-head h1{color:#fff;font-size:clamp(1.7rem,4vw,2.6rem);max-width:24ch}
+.article-meta{color:#8AA0BC;font-size:.9rem;margin:0}
+.article .cover{margin:-1.6rem auto 2.2rem;max-width:860px;position:relative;z-index:2;border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow)}
+.article .cover img{width:100%;display:block}
+.article .wrap{width:min(760px,92%)}
+.article-body p{font-size:1.06rem;line-height:1.8;color:#22364e;margin:0 0 1.2em}
+.article-body h2,.article-body h3{margin-top:1.8em}
+.article-body img{border-radius:var(--r-md);margin:1.4rem 0;max-width:100%;height:auto}
+.article-body ul{padding-left:1.2em}
+.article-body blockquote{border-left:4px solid var(--sun);margin:1.6rem 0;padding:.4rem 0 .4rem 1.2rem;
+  font-family:var(--display);font-size:1.2rem;color:var(--ink)}
+.give-inline{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+  background:var(--mist);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.4rem 1.6rem;margin:2.4rem 0 1.4rem}
+.give-inline h3{margin-bottom:.2rem}
+.give-inline p{margin:0;color:var(--muted);font-size:.95rem}
+.back-row a{font-weight:600}
+/* indicador de contenido externo en historias */
+.story a[href^="https://almuerzoinfantil.org"]::after{content:"\2197";margin-left:.35em;font-size:.8em;color:var(--muted)}
+.legend{font-size:.86rem;color:var(--muted);margin:0 0 1.4rem}
+.legend b{color:var(--ink)}
