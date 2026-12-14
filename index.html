@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundación Almuerzo Infantil — Es mejor dar que recibir</title>
+<meta name="description" content="Fundación sin fines de lucro que entrega semanalmente comidas a más de 500 niños, niñas y adultos mayores en la República Dominicana. Dona, sé voluntario o conoce nuestra obra.">
+<link rel="icon" href="img/LogoR-100x100.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --ink:#0E2A4E;          /* azul profundo — textos, footer */
+  --flag:#1F5FBF;         /* azul del logo */
+  --flag-deep:#164A99;
+  --sun:#F2A61C;          /* ámbar del logo — progreso, destacado */
+  --coral:#D6402F;        /* rojo del logo — acción donar */
+  --coral-deep:#B93324;
+  --paper:#FCFAF5;        /* fondo cálido */
+  --mist:#E9F0F8;         /* fondo frío alterno */
+  --line:#D7DEE8;
+  --muted:#5A6B82;
+  --white:#fff;
+  --r-lg:18px; --r-md:12px; --r-sm:8px;
+  --shadow:0 10px 30px rgba(14,42,78,.10);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Onest",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65}
+img{max-width:100%;display:block}
+a{color:var(--flag-deep)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6em 1em;z-index:999}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+
+/* ============ Motion (acogedor, disciplinado) ============ */
+@media (prefers-reduced-motion:no-preference){
+  /* 1) Vapor del bol — único movimiento continuo, y significa algo */
+  .steam{animation:steam 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .steam.b{animation-delay:1.1s}
+  @keyframes steam{
+    0%{opacity:0;transform:translateY(1.5px) scaleX(.85)}
+    25%{opacity:1}
+    60%{opacity:.85}
+    100%{opacity:0;transform:translateY(-3.5px) scaleX(1.2)}
+  }
+  /* 2) Secuencia de bienvenida del hero (un solo momento orquestado) */
+  [data-rise]{opacity:0;transform:translateY(16px);animation:rise .65s cubic-bezier(.2,.7,.25,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  /* 3) Pop del impacto cuando cambia el monto */
+  .pop{animation:pop .32s ease}
+  @keyframes pop{40%{transform:scale(1.07)}}
+  /* 4) Zoom cálido de fotografías */
+  .card .thumb,.strip img{transition:transform .35s ease}
+  .card:hover .thumb{transform:scale(1.04)}
+  .strip img:hover{transform:scale(1.02)}
+  /* 5) Peso al pulsar montos */
+  .levels button{transition:border-color .15s,background .15s,transform .1s}
+  .levels button:active{transform:scale(.93)}
+  /* 6) Acordeón que respira */
+  details[open] .a{animation:fadeup .28s ease}
+  @keyframes fadeup{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-rise]{opacity:1;transform:none;animation:none}
+}
+
+/* ============ Botones ============ */
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:700;
+  font-size:1rem;padding:.78em 1.5em;border-radius:99px;border:2px solid transparent;text-decoration:none;
+  cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-give{background:var(--coral);color:#fff}
+.btn-give:hover{background:var(--coral-deep)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#DB9214}
+.btn-ghost{border-color:var(--flag);color:var(--flag-deep);background:transparent}
+.btn-ghost:hover{background:var(--flag);color:#fff}
+.btn-ghost-light{border-color:rgba(255,255,255,.65);color:#fff;background:transparent}
+.btn-ghost-light:hover{background:rgba(255,255,255,.14)}
+
+/* Barra fija de donar en móvil */
+.givebar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:.6rem;padding:.55rem 4% calc(.55rem + env(safe-area-inset-bottom));
+  background:rgba(252,250,245,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  transform:translateY(110%);transition:transform .28s ease}
+.givebar.show{transform:none}
+.givebar .btn{flex:1;justify-content:center;padding:.7em 1em}
+@media (max-width:900px){.givebar{display:flex}}
+
+/* ============ Barra superior ============ */
+.topbar{background:var(--ink);color:#B9C8DC;font-size:.85rem}
+.topbar .wrap{display:flex;gap:1.6rem;justify-content:space-between;padding:.45rem 0;flex-wrap:wrap}
+.topbar a{color:#DCE6F2;text-decoration:none}
+.topbar a:hover{color:var(--sun)}
+.topbar span{display:inline-flex;align-items:center;gap:.4em}
+.topbar svg{width:14px;height:14px;fill:var(--sun)}
+
+/* ============ Header ============ */
+header.site{position:sticky;top:0;z-index:50;background:rgba(252,250,245,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.5rem;padding:.6rem 0;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.brand img{width:52px;height:52px;flex:0 0 auto}
+.brand span{white-space:nowrap}
+.brand b{font-family:var(--display);font-size:1.12rem;line-height:1.1;display:block}
+.brand small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+@media (max-width:1180px){.brand small{display:none}.brand b{font-size:1rem}}
+.menu{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:nowrap}
+.menu a{display:block;padding:.55em .8em;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;border-radius:var(--r-sm)}
+.menu a:hover{background:var(--mist);color:var(--flag-deep)}
+.nav-give{background:var(--coral);color:#fff!important;font-family:var(--display);padding:.5em 1.15em!important;border-radius:99px}
+.nav-give:hover{background:var(--coral-deep);color:#fff!important}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:var(--r-sm);padding:.5em .6em;cursor:pointer}
+.burger svg{width:24px;height:24px;stroke:var(--ink)}
+@media (max-width:1180px){
+  .menu{position:fixed;inset:0;background:var(--paper);
+    flex-direction:column;padding:6rem 2rem 2rem;overflow:auto;z-index:40;
+    opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+  .menu.open{opacity:1;visibility:visible}
+  .menu a{font-size:1.15rem}
+  .burger{display:block;position:relative;z-index:2}
+}
+
+/* ============ Hero ============ */
+.hero{position:relative;background:
+  radial-gradient(1200px 500px at 85% -10%, rgba(31,95,191,.10), transparent 60%),
+  var(--paper);
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(4.5rem,8vw,7rem)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:.5em;background:var(--mist);color:var(--flag-deep);
+  font-weight:700;font-size:.85rem;padding:.4em 1em;border-radius:99px;margin-bottom:1.1rem}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero-lead{font-size:1.15rem;color:#28405f;max-width:52ch}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Divider: silueta de la isla (motivo del logo) */
+.island-divider{position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
+.island-divider svg{width:100%;height:64px;display:block;fill:var(--mist)}
+
+/* ============ Tarjeta causa del mes ============ */
+.cause-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  overflow:hidden}
+.cause-card img{width:100%;height:190px;object-fit:cover}
+.cause-body{padding:1.4rem 1.5rem 1.6rem}
+.cause-tag{font-size:.78rem;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
+.progress{height:10px;background:#F0EEE6;border-radius:99px;overflow:hidden;margin:.55rem 0 .4rem}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#F7BE4E);border-radius:99px;
+  transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.cause-meta{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted)}
+.cause-meta strong{color:var(--ink)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.1rem 0 .8rem}
+.levels button{font-family:var(--display);font-weight:700;padding:.6em 0;border-radius:var(--r-md);
+  border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.15s}
+.levels button[aria-pressed="true"]{border-color:var(--sun);background:#FDF3DC}
+.levels .is-ration{grid-column:span 2;font-size:.85rem;border-style:dashed;border-color:var(--flag);color:var(--flag-deep);background:var(--mist)}
+.levels .is-ration:hover,.levels .is-ration[aria-pressed="true"]{border-style:solid;background:#FDF3DC;border-color:var(--sun);color:var(--ink)}
+.custom-amt{display:flex;gap:.5rem;margin-bottom:.9rem}
+.custom-amt input{flex:1;font:inherit;padding:.55em .8em;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper)}
+@media (max-width:420px){.levels{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ Frecuencia, impacto y confianza en la tarjeta de donación ============ */
+.freq{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:1.1rem}
+.freq button{flex:1;border:0;background:transparent;font-family:var(--display);font-weight:700;font-size:.92rem;
+  padding:.5em;border-radius:99px;cursor:pointer;color:var(--muted);transition:.15s}
+.freq button[aria-pressed="true"]{background:var(--flag);color:#fff}
+.impact-line{display:flex;align-items:center;gap:.45em;font-size:.92rem;font-weight:600;color:var(--flag-deep);margin:.15rem 0 .85rem}
+.impact-line svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.8rem;font-size:.8rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:.4em}
+.trust svg{width:14px;height:14px;fill:none;stroke:var(--flag);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust a{color:var(--muted)}
+.trust a:hover{color:var(--flag-deep)}
+
+/* ============ Ración Anual (programa insignia) ============ */
+.ration-card{display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;
+  background:linear-gradient(115deg,var(--ink),#164a99);color:#fff;border-radius:var(--r-lg);
+  padding:clamp(1.5rem,3vw,2.4rem);margin-top:2rem}
+.ration-card .big{font-family:var(--display);font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:800;color:var(--sun);line-height:1.1}
+.ration-card p{color:#D6E2F2;margin:.5rem 0 0;max-width:60ch}
+.ration-card .cta-col{display:grid;gap:.6rem;justify-items:stretch}
+.ration-card small{color:#9FB2C9;text-align:center}
+@media (max-width:760px){.ration-card{grid-template-columns:1fr}}
+/* ============ Calendario de campañas y donación bancaria ============ */
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+@media (max-width:900px){.cal{grid-template-columns:1fr}}
+.cal-item{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--sun);border-radius:var(--r-md);padding:1rem 1.2rem}
+.cal-item b{font-family:var(--display);color:var(--flag-deep);font-size:.85rem;letter-spacing:.03em;display:block;margin-bottom:.25rem}
+.cal-item p{margin:0;font-size:.93rem;color:var(--muted)}
+.bank{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+  background:var(--white);border:1px dashed var(--flag);border-radius:var(--r-md);padding:1rem 1.3rem;margin-top:1.4rem}
+.bank p{margin:0;display:flex;align-items:center;gap:.6em;font-weight:600}
+.bank svg{width:20px;height:20px;fill:none;stroke:var(--flag-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.bank a.inline{margin-left:.6em;font-weight:600}
+
+/* ============ Franja de impacto ============ */
+.impact{background:var(--mist);padding:2.2rem 0 2.6rem}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.impact b{font-family:var(--display);font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--flag-deep);display:block}
+.impact span{font-weight:600;color:var(--muted);font-size:.95rem}
+@media (max-width:700px){.impact-grid{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:clamp(3.2rem,6vw,5rem) 0;scroll-margin-top:76px}
+.hero[id]{scroll-margin-top:76px}
+.sec-head{max-width:640px;margin-bottom:2.2rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.lead{color:var(--muted);font-size:1.05rem}
+
+/* ============ Causas ============ */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media (max-width:900px){.cards3{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+  display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .thumb{height:180px;object-fit:cover;width:100%}
+.card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card .date{font-size:.8rem;color:var(--muted)}
+.card h3 a{text-decoration:none;color:var(--ink)}
+.card h3 a:hover{color:var(--flag)}
+.card .spacer{flex:1}
+
+/* ============ Pilares ============ */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pillars{grid-template-columns:1fr}}
+.pillar{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--sun);
+  border-radius:var(--r-md);padding:1.2rem 1.3rem}
+.pillar svg{width:30px;height:30px;stroke:var(--flag-deep);fill:none;stroke-width:1.8;margin-bottom:.5rem}
+.pillar h3{font-size:1.05rem;margin-bottom:.3rem}
+.pillar p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* ============ Testimonios ============ */
+.voices{background:var(--ink);color:#E6EDF6;position:relative;overflow:hidden}
+.voices .verse{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:600;color:#fff;
+  max-width:26ch;margin:0 auto 2.5rem;text-align:center;line-height:1.25}
+.voices .verse-ref{text-align:center;color:var(--sun);font-weight:700;display:block;font-size:.95rem;margin-top:.6rem}
+.voices .cards3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.voices .cards3{grid-template-columns:1fr}}
+.voice{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);
+  padding:1.4rem;font-size:.98rem}
+.voice p{color:#DCE6F2}
+.voice footer{display:flex;align-items:center;gap:.7rem;margin-top:1rem}
+.voice img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--sun)}
+.voice b{color:#fff}
+.voice small{display:block;color:#9FB2C9;font-weight:500}
+
+/* ============ Nosotros + Consejo ============ */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.about-photo{border-radius:var(--r-lg);box-shadow:var(--shadow);width:100%;height:380px;object-fit:cover}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.badge{background:var(--mist);border-radius:99px;padding:.4em 1em;font-size:.85rem;font-weight:600;color:var(--flag-deep);text-decoration:none}
+.badge:hover{background:#DCE8F6}
+
+/* ============ Galería ============ */
+.strip{display:flex;gap:1rem;overflow-x:auto;padding-bottom:.8rem;scroll-snap-type:x mandatory}
+.strip img{height:220px;width:auto;border-radius:var(--r-md);scroll-snap-align:start;object-fit:cover;
+  border:1px solid var(--line)}
+
+/* ============ FAQ ============ */
+.faq{max-width:760px;margin-inline:auto}
+details{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:0;margin-bottom:.7rem}
+details summary{font-family:var(--display);font-weight:700;cursor:pointer;list-style:none;
+  padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.4rem;color:var(--flag);transition:transform .2s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.96rem}
+
+/* ============ Voluntariado CTA ============ */
+.cta-band{background:linear-gradient(120deg,var(--flag-deep),var(--flag));color:#fff;border-radius:var(--r-lg);
+  padding:clamp(1.8rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.cta-band h2{color:#fff;margin-bottom:.3rem}
+.cta-band p{color:#D9E5F8;margin:0}
+
+/* ============ Contacto ============ */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem)}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.3rem}
+.field input,.field textarea{width:100%;font:inherit;padding:.7em .9em;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--white)}
+.field textarea{min-height:130px;resize:vertical}
+.form-note{font-size:.85rem;color:var(--muted)}
+.form-ok{background:#E5F3E8;border:1px solid #9FCEAA;color:#1D5B2E;border-radius:var(--r-md);padding:.8em 1em;
+  font-weight:600;display:none;margin-bottom:1rem}
+.info-list{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;gap:1rem}
+.info-list li{display:flex;gap:.9rem;align-items:flex-start}
+.info-ic{flex:0 0 44px;height:44px;border-radius:50%;background:var(--mist);display:grid;place-items:center}
+.info-ic svg{width:20px;height:20px;stroke:var(--flag-deep);fill:none;stroke-width:1.9}
+.info-list b{font-family:var(--display)}
+.info-list span{display:block;color:var(--muted);font-size:.93rem}
+.map{border:0;width:100%;height:260px;border-radius:var(--r-md);border:1px solid var(--line)}
+
+/* Newsletter */
+.news{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  border:1px solid rgba(255,255,255,.16);border-radius:var(--r-lg);padding:1.3rem 1.5rem;margin-bottom:2.4rem}
+.news h4{margin-bottom:.2rem}
+.news p{margin:0;font-size:.88rem;color:#8AA0BC}
+.news form{display:flex;gap:.6rem;flex-wrap:wrap}
+.news input{font:inherit;padding:.6em .9em;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.07);color:#fff;min-width:160px}
+.news input::placeholder{color:#8AA0BC}
+.news .news-ok{font-weight:600;color:var(--sun)}
+/* ============ Footer ============ */
+footer.site{background:var(--ink);color:#B9C8DC;padding:3.2rem 0 1.6rem;font-size:.93rem}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.4rem}
+@media (max-width:800px){.f-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.f-grid{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.9rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer a{color:#B9C8DC;text-decoration:none}
+footer a:hover{color:var(--sun)}
+.f-brand{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
+.f-brand img{width:56px;background:#fff;border-radius:50%;padding:4px}
+.f-motto{font-family:var(--display);font-style:italic;color:#fff}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:1.4rem;display:flex;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8AA0BC}
+.socials{display:flex;gap:.6rem}
+.socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.09);display:grid;place-items:center}
+.socials a:hover{background:var(--sun)}
+.socials svg{width:17px;height:17px;fill:#fff}
+.socials a:hover svg{fill:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.card,.progress i{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Barra superior: contacto directo -->
+<div class="topbar">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg> <a href="tel:+18094834771">+809 483 4771</a></span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> <a href="mailto:info@almuerzoinfantil.org">info@almuerzoinfantil.org</a></span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Av. Central No.47, Lucerna, Sto. Dgo. Este</span>
+  </div>
+</div>
+
+<!-- Navegación: todas las páginas del menú original, sin submenús anidados -->
+<header class="site">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="brand" href="index.html">
+      <img src="img/LogoR.png" alt="Escudo de la Fundación Almuerzo Infantil" width="52" height="52">
+      <span><b>Fundación Almuerzo Infantil</b><small>Es mejor dar que recibir</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="https://almuerzoinfantil.org/causes-list/">Causas</a></li>
+      <li><a href="https://almuerzoinfantil.org/quienessomos/">Nosotros</a></li>
+      <li><a href="#causas" class="nav-give">Donar</a></li>
+      <li><a href="#voluntariado">Voluntariado</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO: mensaje + donación inmediata ============ -->
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="hero-kicker" data-rise style="animation-delay:.05s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M3.5 11h17a8.5 8.5 0 0 1-8.5 8 8.5 8.5 0 0 1-8.5-8z"/><path class="steam" d="M8.5 7.5c0-1 1-1.2 1-2.2S8.7 4 8.7 4"/><path class="steam b" d="M12.8 7.5c0-1 1-1.2 1-2.2s-.8-1.3-.8-1.3"/><path d="M17 20.5h-11"/></svg> Más de 500 niños, niñas y adultos mayores cada semana</span>
+      <h1 data-rise style="animation-delay:.14s">La generosidad <em>alimenta</em>. Y el alma generosa nunca come sola.</h1>
+      <p class="hero-lead" data-rise style="animation-delay:.24s">Somos una familia que lleva felicidad, esperanza y bendiciones, contribuyendo a la lucha contra la pobreza extrema por los derechos de la niñez, las mujeres, los jóvenes y los adultos mayores en la República Dominicana y Haití.</p>
+      <div class="hero-ctas" data-rise style="animation-delay:.34s">
+        <a class="btn btn-give" href="#causas">Donar ahora</a>
+        <a class="btn btn-ghost" href="#voluntariado">Quiero ser voluntario</a>
+      </div>
+      <p class="hero-note" data-rise style="animation-delay:.44s">Desde Lucerna hasta Elías Piña, Monte Plata, Puerto Plata y Haití: la obra no conoce distancias. <a href="https://almuerzoinfantil.org/about-our-work/">Conoce nuestra obra →</a></p>
+    </div>
+
+    <!-- Causa del mes: funcional — enlaza al formulario GiveWP real con monto preseleccionado -->
+    <aside class="cause-card" data-rise style="animation-delay:.3s" aria-labelledby="causa-mes">
+      <img src="img/10628726_1083296555025212_5921428533688340729_o-3-600x450.jpg" alt="Entrega de alimentos de la Fundación Almuerzo Infantil" loading="eager">
+      <div class="cause-body">
+        <span class="cause-tag">Causa del mes</span>
+        <h3 id="causa-mes">Donación Solidaria de Alimentos</h3>
+        <div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="60000" aria-label="Progreso de la meta de recaudación"><i id="barra"></i></div>
+        <div class="cause-meta"><span><strong>$0</strong> recaudados</span><span>Meta: <strong>$60,000</strong></span></div>
+        <div class="freq" role="group" aria-label="Frecuencia de la donación">
+          <button type="button" data-freq="once" aria-pressed="true">Una vez</button>
+          <button type="button" data-freq="monthly" aria-pressed="false">Mensual</button>
+        </div>
+        <div class="levels" role="group" aria-label="Montos sugeridos">
+          <button type="button" data-amt="15">$15</button>
+          <button type="button" data-amt="35" aria-pressed="true">$35</button>
+          <button type="button" data-amt="75">$75</button>
+          <button type="button" data-amt="150">$150</button>
+          <button type="button" data-amt="250">$250</button>
+          <button type="button" data-amt="500">$500</button>
+          <button type="button" data-amt="1000" title="La donación más generosa">$1,000</button>
+          <button type="button" data-amt="30" class="is-ration" title="Programa Ración Anual: un niño come todo el año escolar">Ración Anual</button>
+        </div>
+        <p class="impact-line" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-8.5 8 8.5 8.5 0 0 1-8.5-8z"/><path class="steam" d="M8.5 7.5c0-1 1-1.2 1-2.2S8.7 4 8.7 4"/><path class="steam b" d="M12.8 7.5c0-1 1-1.2 1-2.2s-.8-1.3-.8-1.3"/></svg>
+          <span id="impacto">≈ 70 raciones de almuerzo</span>
+        </p>
+        <div class="custom-amt">
+          <input type="number" id="monto" min="1" step="1" value="35" placeholder="Otro monto (USD)" aria-label="Monto personalizado en dólares">
+        </div>
+        <a class="btn btn-give" id="donar" style="width:100%;justify-content:center"
+           href="https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/?amount=35">Donar $35</a>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Pago seguro con Stripe</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg> ONG registrada en RD</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5L4.8 8.3l5-.7L12 3z"/></svg> <a href="https://almuerzoinfantil.org/documentos/">Certificaciones públicas</a></span>
+        </div>
+        <p class="form-note" style="margin:.7rem 0 0;text-align:center">¿Prefieres transferencia? <a href="https://almuerzoinfantil.org/formasdonar/">Otras formas de donar</a></p>
+      </div>
+    </aside>
+  </div>
+  <div class="island-divider" aria-hidden="true">
+    <!-- Silueta inspirada en la isla del logo -->
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 64V34c60-14 130 6 210 2s120-26 205-22 118 30 200 28 122-26 210-24 128 22 210 20 118-16 205-12 140 14 200 14v30H0z"/></svg>
+  </div>
+</div>
+
+<!-- ============ Impacto ============ -->
+<div class="impact">
+  <div class="wrap impact-grid">
+    <div><b class="count" data-n="2234">0</b><span>Donaciones</span></div>
+    <div><b class="count" data-n="52">0</b><span>Voluntarios</span></div>
+    <div><b class="count" data-n="428">0</b><span>Causas completadas</span></div>
+    <div><b class="count" data-n="357">0</b><span>Proyectos</span></div>
+  </div>
+</div>
+
+<!-- ============ Causas activas ============ -->
+<section id="causas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Causas activas</h2>
+      <p class="lead">Recaudamos recursos económicos para llevar ayuda, ropa, medicina y alimentación a niños, niñas, adolescentes y adultos mayores en situación de pobreza extrema.</p>
+    </div>
+    <div class="cards3">
+      <article class="card">
+        <img class="thumb" src="img/10628726_1083296555025212_5921428533688340729_o-3-600x450.jpg" alt="Donación solidaria de alimentos" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/">Donación Solidaria de Alimentos</a></h3>
+          <p class="date">Comidas cocidas y no cocidas para comunidades vulnerables.</p>
+          <div class="progress"><i style="width:0%"></i></div>
+          <div class="cause-meta"><span>Meta: <strong>$60,000</strong></span></div>
+          <div class="spacer"></div>
+          <a class="btn btn-sun" href="https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/">Donar a esta causa</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/12402210_1083296688358532_3757416485938314636_o-600x450.jpg" alt="Reconstrucción del multiuso en Cancino Adentro" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/donations/recosntruccion-del-mutiuso-para-ninos-y-ninas-de-cancino-adentro/">Reconstrucción del Multiuso · Cancino Adentro</a></h3>
+          <p class="date">Un espacio seguro para los niños y niñas de la comunidad.</p>
+          <div class="progress"><i style="width:0%"></i></div>
+          <div class="cause-meta"><span>Meta: <strong>$36,500</strong></span></div>
+          <div class="spacer"></div>
+          <a class="btn btn-sun" href="https://almuerzoinfantil.org/donations/recosntruccion-del-mutiuso-para-ninos-y-ninas-de-cancino-adentro/">Donar a esta causa</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/20200731_165244-550x550.jpg" alt="Comunidades beneficiadas por la fundación" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/causes-list/">Ver todas las causas</a></h3>
+          <p class="date">428 causas completadas en toda la geografía nacional: alimentación, salud, educación y ropa. Estas dos están activas hoy.</p>
+          <div class="spacer"></div>
+          <a class="btn btn-ghost" href="https://almuerzoinfantil.org/causes-list/">Explorar causas</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="ration-card">
+      <div>
+        <span class="cause-tag" style="color:var(--sun)">Programa insignia</span>
+        <div class="big">Ración Anual · $30/mes</div>
+        <p>Un niño o niña almuerza todos los días del año escolar. Tu nombre queda inscrito en el muro del multiuso de Cancino Adentro y recibes fotos fechadas de cada entrega de tu comunidad.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-sun" style="justify-content:center" href="https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/?amount=30">Apadrinar una Ración Anual</a>
+        <small>= 180 almuerzos al año escolar</small>
+      </div>
+    </div>
+
+    <div class="bank">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M4 9v10m16-10v10M8 19v-6m4 6v-6m4 6v-6M2 19h20"/></svg> ¿Prefieres donar por transferencia o depósito bancario?</p>
+      <div>
+        <a class="btn btn-sun" href="https://wa.me/18094834771?text=Solicito%20las%20cuentas%20bancarias%20para%20donar">Pedir cuentas por WhatsApp</a>
+        <a class="inline" href="https://almuerzoinfantil.org/formasdonar/">Ver todas las formas de donar</a>
+      </div>
+    </div>
+
+    <div class="cal" aria-label="Calendario de campañas">
+      <div class="cal-item"><b>ENERO – JUNIO</b><p><a href="https://almuerzoinfantil.org/2024-02-19/fundacion-almuerzo-infantil-entrega-utiles-escolares-a-ninos-y-ninas-de-distintas-comunidades/">Regreso a Clases</a> — útiles, uniformes y materiales escolares.</p></div>
+      <div class="cal-item"><b>JULIO – SEPTIEMBRE</b><p><a href="https://almuerzoinfantil.org/2023-01-12/fundacion-almuerzo-infantil-concluye-con-exito-campamento-recreativo-infantil-2022-2/">Campamento Recreativo</a> — verano para cientos de niños.</p></div>
+      <div class="cal-item"><b>OCTUBRE – DICIEMBRE</b><p><a href="https://almuerzoinfantil.org/2023-02-20/fundacion-almuerzo-infantil-entrega-alimentos-cocidos-a-cientos-de-ninos-en-elias-pina/">Operativos de fin de año</a> — alimentos cocidos en la frontera.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Qué hacemos ============ -->
+<section style="background:var(--mist)" id="que-hacemos">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>¿Qué hacemos?</h2>
+      <p class="lead">Llegamos a todos los rincones de la geografía nacional aportando nuestro granito de arena para mitigar el impacto de la pobreza extrema.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3M4 18h16"/></svg>
+        <h3>Alimentación</h3>
+        <p>Raciones de comidas cocidas y no cocidas, cada semana, a más de 500 personas.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3-2 2v11H10V8L8 6l1-3zM4 10c1.5 0 3 1 3 3M20 10c-1.5 0-3 1-3 3"/></svg>
+        <h3>Ropa</h3>
+        <p>Vestimos a familias que viven por debajo de la línea de pobreza.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z" opacity="0"/><path d="M10 3h4v3h3v4h-3v3h-4v-3H7V6h3V3zM12 21c-4-2.5-7-5.5-7-9"/></svg>
+        <h3>Medicina</h3>
+        <p>Medicamentos y atención de salud para los sectores más vulnerables.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5zM5 12v5c2 2 12 2 14 0v-5"/></svg>
+        <h3>Educación</h3>
+        <p>Útiles escolares, campamentos y oportunidades para niños, niñas y jóvenes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Obras recientes ============ -->
+<section id="obras">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nuestra obra reciente</h2>
+      <p class="lead">Del batey a la frontera: la mano amiga de FAI no conoce distancias.</p>
+    </div>
+    <div class="cards3">
+      <article class="card">
+        <img class="thumb" src="img/105964362_3311864872168358_671388631671572504_n-1-600x450.jpg" alt="Adultos mayores del batey Mata los Indios, Monte Plata" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/portfolio-item/la-mano-amiga-de-fai-alcanza-a-adultos-mayores-del-batey-mata-los-indios-monte-plata/">Adultos mayores del batey Mata los Indios, Monte Plata</a></h3>
+          <p class="date">Proyecto · Monte Plata</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/12805730_1125308347490699_5460916687884137160_n-600x450.jpg" alt="Operativo de fin de año en Elías Piña" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/portfolio-item/ninos-y-ninas-de-elias-pina-reciben-alimentos-en-operativo-fin-de-ano/">Operativo de fin de año en Elías Piña</a></h3>
+          <p class="date">Proyecto · Frontera</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/12402210_1083296688358532_3757416485938314636_o-800x600.jpg" alt="Obra de solidaridad en Puerto Plata" loading="lazy">
+        <div class="body">
+          <h3><a href="https://almuerzoinfantil.org/portfolio-item/en-puerto-plata-inicia-gran-obra-de-solidaridad-de-fundacion-almuerzo-infantil/">Gran obra de solidaridad en Puerto Plata</a></h3>
+          <p class="date">Proyecto · Puerto Plata</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Publicaciones ============ -->
+<section style="background:var(--mist)" id="publicaciones">
+  <div class="wrap">
+    <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:1rem;flex-wrap:wrap">
+      <div style="max-width:640px">
+        <h2>Historias de la obra</h2>
+        <p class="lead">Notas de campo: entregas, campamentos y operativos contados por quienes estuvieron ahí.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://almuerzoinfantil.org/publicaciones/">Ver todas las historias</a>
+    </div>
+    <div class="cards3">
+      <article class="card">
+        <img class="thumb" src="img/11114754_961876583833877_644942721863329510_n-600x450.jpg" alt="Entrega de útiles escolares" loading="lazy">
+        <div class="body">
+          <p class="date">19 de febrero de 2024</p>
+          <h3><a href="https://almuerzoinfantil.org/2024-02-19/fundacion-almuerzo-infantil-entrega-utiles-escolares-a-ninos-y-ninas-de-distintas-comunidades/">Entrega de útiles escolares a niños y niñas de distintas comunidades</a></h3>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/105964362_3311864872168358_671388631671572504_n-1-600x450.jpg" alt="Alimentos cocidos en Elías Piña" loading="lazy">
+        <div class="body">
+          <p class="date">20 de febrero de 2023</p>
+          <h3><a href="https://almuerzoinfantil.org/2023-02-20/fundacion-almuerzo-infantil-entrega-alimentos-cocidos-a-cientos-de-ninos-en-elias-pina/">Entrega de alimentos cocidos a cientos de niños en Elías Piña</a></h3>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/10628726_1083296555025212_5921428533688340729_o-3-600x450.jpg" alt="Campamento Recreativo Infantil 2022" loading="lazy">
+        <div class="body">
+          <p class="date">12 de enero de 2023</p>
+          <h3><a href="https://almuerzoinfantil.org/2023-01-12/fundacion-almuerzo-infantil-concluye-con-exito-campamento-recreativo-infantil-2022-2/">Concluye con éxito el Campamento Recreativo Infantil 2022</a></h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Voces / testimonios ============ -->
+<section class="voices">
+  <div class="wrap">
+    <blockquote class="verse">“El alma generosa será prosperada; y el que saciare, él también será saciado.”
+      <span class="verse-ref">Proverbios 11:25</span>
+    </blockquote>
+    <div class="cards3">
+      <div class="voice">
+        <p>“Almuerzo Infantil es una organización que les brinda a los jóvenes una oportunidad.”</p>
+        <footer><img src="img/1-2-1-550x550.jpg" alt=""><span><b>Anyelo Minier</b><small>Ingeniero en Software</small></span></footer>
+      </div>
+      <div class="voice">
+        <p>“Dios bendiga ese padre de la fe, pastor Manuel Almonte, que con mucho amor siempre le sirve a los demás a través de la fundación.”</p>
+        <footer><img src="img/11249920_1082612168426984_2269825188404011759_o-550x550.jpg" alt=""><span><b>Neyda Piña</b><small>Colaboradora</small></span></footer>
+      </div>
+      <div class="voice">
+        <p>“Una organización que trabaja de verdad en beneficio de las personas más vulnerables; tienen el reconocimiento de la comunidad. Sigan adelante.”</p>
+        <footer><img src="img/20200731_165244-550x550.jpg" alt=""><span><b>Marcos Dominici</b><small>Periodista</small></span></footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Nosotros ============ -->
+<section id="nosotros">
+  <div class="wrap about">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p>Organización No Gubernamental (ONG) sin fines de lucro que trabaja por el desarrollo integral, la seguridad alimentaria, la educación, la salud y la defensa de los derechos humanos, sin distinción de personas, priorizando los sectores más vulnerables: niños, niñas, adolescentes y personas mayores en situaciones de pobreza extrema.</p>
+      <div class="badges">
+        <a class="badge" href="https://almuerzoinfantil.org/team-member/">Consejo directivo</a>
+        <a class="badge" href="https://almuerzoinfantil.org/documentos/">Documentos y certificaciones</a>
+        <a class="badge" href="https://almuerzoinfantil.org/event-list/">Eventos</a>
+      </div>
+    </div>
+    <img class="about-photo" src="img/105964362_3311864872168358_671388631671572504_n-1-800x600.jpg" alt="Equipo de la Fundación Almuerzo Infantil en una entrega" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ Galería ============ -->
+<section style="background:var(--mist)" id="galeria">
+  <div class="wrap">
+    <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:1rem;flex-wrap:wrap">
+      <h2>Galería</h2>
+      <a class="btn btn-ghost" href="https://almuerzoinfantil.org/gallery-grid-space/">Galería completa</a>
+    </div>
+    <div class="strip">
+      <img src="img/105964362_3311864872168358_671388631671572504_n-1-600x450.jpg" alt="Entrega de comida a adultos mayores" loading="lazy">
+      <img src="img/10628726_1083296555025212_5921428533688340729_o-3-600x450.jpg" alt="Voluntarios preparando raciones" loading="lazy">
+      <img src="img/12402210_1083296688358532_3757416485938314636_o-600x450.jpg" alt="Comunidad beneficiada" loading="lazy">
+      <img src="img/12805730_1125308347490699_5460916687884137160_n-600x450.jpg" alt="Operativo de fin de año" loading="lazy">
+      <img src="img/11114754_961876583833877_644942721863329510_n-600x450.jpg" alt="Niños y niñas recibiendo alimentos" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <h2 class="center" style="text-align:center;margin-bottom:2rem">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details open>
+        <summary>¿A dónde llegan mis donaciones?</summary>
+        <div class="a">A raciones de comida cocida y no cocida, ropa, medicina y materiales escolares para más de 500 niños, niñas, adolescentes y adultos mayores cada semana, en comunidades de toda la República Dominicana y Haití.</div>
+      </details>
+      <details>
+        <summary>¿Puedo donar con tarjeta o transferencia?</summary>
+        <div class="a">Sí. Las donaciones en línea se procesan de forma segura con Stripe (tarjeta), y en <a href="https://almuerzoinfantil.org/formasdonar/">Formas de donar</a> encontrará cuentas bancarias y otros medios.</div>
+      </details>
+      <details>
+        <summary>¿Cómo me hago voluntario?</summary>
+        <div class="a">Complete el formulario de la sección <a href="#voluntariado">Hazte voluntario</a> en esta misma página. Nuestros coordinadores le contactarán para sumarle a las próximas jornadas.</div>
+      </details>
+      <details>
+        <summary>¿La fundación está certificada como sin fines de lucro?</summary>
+        <div class="a">Sí. La documentación legal y las certificaciones están publicadas en la sección <a href="https://almuerzoinfantil.org/documentos/">Documentos y Certificaciones</a>.</div>
+      </details>
+      <p style="text-align:center;margin-top:1.4rem"><a class="btn btn-ghost" href="https://almuerzoinfantil.org/faq/">Ver todas las preguntas</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Voluntariado: formulario propio ============ -->
+<section style="background:var(--mist)" id="voluntariado">
+  <div class="wrap about">
+    <div>
+      <h2>Hazte voluntario</h2>
+      <p>Cocinar, empacar, entregar: cada jornada necesita de ti. Déjanos tus datos y un coordinador te contactará para la próxima actividad.</p>
+      <p class="lead" style="font-size:.95rem">Sin formularios largos ni páginas aparte: tres datos y listo.</p>
+    </div>
+    <form class="cause-card" style="padding:1.5rem" id="form-vol">
+      <div class="form-ok" id="vol-ok" role="status">¡Gracias! Tu solicitud de voluntariado se envió.</div>
+      <div class="field"><label for="vol-nombre">Nombre</label><input id="vol-nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre"></div>
+      <div class="field"><label for="vol-telefono">Teléfono</label><input id="vol-telefono" name="telefono" type="tel" required autocomplete="tel" placeholder="809-000-0000"></div>
+      <div class="field"><label for="vol-correo">Correo</label><input id="vol-correo" name="correo" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>
+      <button class="btn btn-give" type="submit" style="width:100%;justify-content:center">Quiero ser voluntario</button>
+      <p class="form-note" style="margin:.7rem 0 0;text-align:center">Al enviar se abre tu correo con la solicitud lista para info@almuerzoinfantil.org.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Empresas aliadas ============ -->
+<section id="empresas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Empresas y fundaciones aliadas</h2>
+      <p class="lead">Su aporte multiplica el nuestro. Estas son las formas en que una empresa puede sostener la obra — y su nombre queda en cada entrega.</p>
+    </div>
+    <div class="cards3">
+      <div class="pillar" style="border-left-color:var(--flag)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3-2 2v11H10V8L8 6l1-3zM4 10c1.5 0 3 1 3 3M20 10c-1.5 0-3 1-3 3"/></svg>
+        <h3>Patrocina una causa</h3>
+        <p>Adopta una campaña completa —como la reconstrucción del multiuso de Cancino Adentro— y aparece como patrocinador oficial.</p>
+        <a class="inline" href="#contacto">Hablemos →</a>
+      </div>
+      <div class="pillar" style="border-left-color:var(--sun)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m8-8H4"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg>
+        <h3>Duplica las donaciones</h3>
+        <p>Matching: por cada donación de tus clientes o empleados en un mes, la empresa aporta la misma cantidad. La meta avanza el doble de rápido.</p>
+        <a class="inline" href="#contacto">Hablemos →</a>
+      </div>
+      <div class="pillar" style="border-left-color:var(--coral)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>
+        <h3>Donación en especie</h3>
+        <p>Alimentos, medicinas, transporte o días de voluntariado corporativo. Todo suma y se acredita con constancia de entrega.</p>
+        <a class="inline" href="#contacto">Hablemos →</a>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:1.6rem">Con la obra de <a href="https://almuerzoinfantil.org/2022-03-22/sanar-una-nacion-dona-216-mil-porciones-de-alimento-fortificado-a-las-familias-mas-necesitadas-del-distrito-nacional-monte-plata-y-san-cristobal/">Sanar Una Nación</a> demostramos que las alianzas rinden: 216 mil porciones en una sola campaña.</p>
+  </div>
+</section>
+
+<!-- ============ Contacto ============ -->
+<section style="background:var(--mist)" id="contacto">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contáctanos</h2>
+      <p class="lead">Escríbenos y te responderemos lo antes posible.</p>
+    </div>
+    <div class="contact">
+      <form id="form" novalidate>
+        <div class="form-ok" id="ok" role="status">Mensaje listo — serás dirigido a la página de contacto de la fundación para completarlo.</div>
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
+        <div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" required autocomplete="tel" placeholder="809-000-0000"></div>
+        <div class="field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required></textarea></div>
+        <button class="btn btn-give" type="submit">Enviar mensaje</button>
+        <p class="form-note">Al enviar, se abre el formulario oficial de contacto de almuerzoinfantil.org con tus datos.</p>
+      </form>
+      <div>
+        <ul class="info-list">
+          <li><span class="info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></span>
+            <div><b>Teléfono</b><span><a href="tel:+18094834771">+1 809 483 4771</a></span></div></li>
+          <li><span class="info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+            <div><b>Correo</b><span><a href="mailto:info@almuerzoinfantil.org">info@almuerzoinfantil.org</a></span></div></li>
+          <li><span class="info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span>
+            <div><b>Dirección</b><span>Av. Central No.47, Lucerna, Santo Domingo Este, Rep. Dominicana</span></div></li>
+        </ul>
+        <iframe class="map" title="Ubicación de la Fundación Almuerzo Infantil en Google Maps"
+          src="https://www.google.com/maps?q=Av.+Central+No.47,+Lucerna,+Santo+Domingo+Este,+Rep%C3%BAblica+Dominicana&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer: mismas páginas del sitio original ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand">
+          <img src="img/LogoR.png" alt="">
+          <span><b style="color:#fff;font-family:var(--display)">Fundación Almuerzo Infantil</b><br><small class="f-motto">“Es mejor dar que recibir”</small></span>
+        </div>
+        <p>ONG sin fines de lucro por la seguridad alimentaria, la educación, la salud y los derechos humanos en la República Dominicana y Haití.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/almuerzoinfantil" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.5V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.5v3h2.5v7h3.5z"/></svg></a>
+          <a href="https://www.instagram.com/almuerzoinfantil" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg></a>
+          <a href="https://wa.me/18094834771" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.6-.8-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.5.9 1.1 1.6 2 2.2.9.6 1.3.7 1.5.8.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.6.3.7.5 0 .1 0 .7-.2 1.4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>La fundación</h4>
+        <ul>
+          <li><a href="https://almuerzoinfantil.org/quienessomos/">Nosotros</a></li>
+          <li><a href="https://almuerzoinfantil.org/about-our-work/">Nuestra obra</a></li>
+          <li><a href="https://almuerzoinfantil.org/team-member/">Consejo directivo</a></li>
+          <li><a href="https://almuerzoinfantil.org/documentos/">Documentos y certificaciones</a></li>
+          <li><a href="https://almuerzoinfantil.org/gallery-grid-space/">Galería</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Participa</h4>
+        <ul>
+          <li><a href="#causas">Donar</a></li>
+          <li><a href="https://almuerzoinfantil.org/formasdonar/">Formas de donar</a></li>
+          <li><a href="https://almuerzoinfantil.org/causes-list/">Causas</a></li>
+          <li><a href="#voluntariado">Voluntariado</a></li>
+          <li><a href="#empresas">Empresas</a></li>
+          <li><a href="https://almuerzoinfantil.org/event-list/">Eventos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://almuerzoinfantil.org/publicaciones/">Publicaciones</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="https://almuerzoinfantil.org/contact-us/">Contacto</a></li>
+          <li><a href="https://almuerzoinfantil.org/2024-02-19/fundacion-almuerzo-infantil-entrega-utiles-escolares-a-ninos-y-ninas-de-distintas-comunidades/">Última noticia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="news">
+      <div>
+        <h4>Recibe la obra en tu correo</h4>
+        <p>Historias de campo y campañas del mes. Uno al mes, sin spam.</p>
+      </div>
+      <form id="form-news">
+        <input name="nombre" required placeholder="Nombre" autocomplete="name" aria-label="Nombre">
+        <input name="correo" type="email" required placeholder="Correo" autocomplete="email" aria-label="Correo">
+        <button class="btn btn-sun" type="submit">Suscribirme</button>
+      </form>
+      <span class="news-ok" id="news-ok" role="status" hidden>¡Listo! Gracias por suscribirte.</span>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> almuerzoinfantil.org — Todos los derechos reservados.</span>
+      <span>Nuestra obra en Rep. Dominicana y Haití</span>
+    </div>
+  </div>
+
+<!-- Barra fija de donación en móvil: aparece tras el hero -->
+<div class="givebar" id="givebar" aria-label="Donar rápido">
+  <a class="btn btn-give" href="#causas">Donar ahora</a>
+  <a class="btn btn-ghost" href="#voluntariado">Ser voluntario</a>
+</div>
+
+<script>
+// Barra de donación móvil: visible después del hero, oculta cuando la sección causas está en pantalla
+const givebar=document.getElementById('givebar');
+const heroEl=document.querySelector('.hero'), causasEl=document.getElementById('causas');
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.target===heroEl) givebar.classList.toggle('show', !e.isIntersecting);
+}),{threshold:0}).observe(heroEl);
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.target===causasEl && e.isIntersecting) givebar.classList.remove('show');
+}),{threshold:.25}).observe(causasEl);
+</script>
+</footer>
+
+<script>
+// Menú móvil
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+// Selector de monto + frecuencia → enlaza al formulario GiveWP real con ?amount=
+const levels=document.querySelectorAll('.levels button'),input=document.getElementById('monto'),cta=document.getElementById('donar');
+const freqBtns=document.querySelectorAll('.freq button'),impact=document.getElementById('impacto');
+const giveURL='https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/';
+const RACIONES_POR_DOLAR=2; // ≈ RD$100 por ración cocida — ajustar con costo real de la fundación
+let freq='once',prevV=null;
+function bump(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+function render(v,syncInput){
+  v=Math.max(1,Math.round(v)||1);if(syncInput)input.value=v;
+  const raciones=(v*RACIONES_POR_DOLAR).toLocaleString('en-US');
+  cta.textContent=freq==='monthly'?'Donar $'+v.toLocaleString('en-US')+'/mes':'Donar $'+v.toLocaleString('en-US');
+  cta.href=giveURL+'?amount='+v;
+  impact.textContent='≈ '+raciones+' raciones de almuerzo'+(freq==='monthly'?' cada mes':'');
+  if(v!==prevV){bump(impact.parentElement);bump(cta);}
+  prevV=v;
+  levels.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.amt===v)));
+}
+function setFreq(f){freq=f;freqBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.freq===f)));}
+levels.forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('is-ration'))setFreq('monthly'); // Ración Anual = donación mensual
+  render(+b.dataset.amt,true);
+}));
+input.addEventListener('input',()=>render(+input.value,false));
+freqBtns.forEach(b=>b.addEventListener('click',()=>{setFreq(b.dataset.freq);render(+input.value,false);}));
+render(35,true);
+
+// Barra de progreso y contadores: se animan al aparecer (una sola vez)
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  if(e.target.classList.contains('cause-card')||e.target.classList.contains('progress')){
+    document.querySelectorAll('.progress i').forEach(b=>b.style.width=(parseFloat(b.dataset.w||0))+'%');
+  }
+  if(e.target.classList.contains('count')){
+    const n=+e.target.dataset.n,t0=performance.now(),dur=reduce?0:1100;
+    (function tick(t){const p=Math.min(1,(t-t0)/(dur||1));
+      e.target.textContent=Math.round(n*(reduce?1:p)).toLocaleString('en-US');
+      if(!reduce&&p<1)requestAnimationFrame(tick);})(t0);
+  }
+  io.unobserve(e.target);
+}),{threshold:.4});
+document.querySelectorAll('.count, .cause-card, .progress').forEach(el=>io.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Formulario: valida y lleva al contacto oficial con los datos
+document.getElementById('form').addEventListener('submit',ev=>{
+  ev.preventDefault();const f=ev.target;
+  if(!f.checkValidity()){f.reportValidity();return;}
+  document.getElementById('ok').style.display='block';
+  const q=new URLSearchParams({nombre:f.nombre.value,telefono:f.telefono.value,correo:f.correo.value,mensaje:f.mensaje.value});
+  setTimeout(()=>{location.href='https://almuerzoinfantil.org/contact-us/?'+q.toString();},1200);
+});
+
+// Voluntariado: formulario propio (nombre, telefono, correo) enviado por correo
+document.getElementById('form-vol').addEventListener('submit',ev=>{
+  ev.preventDefault();const f=ev.target;
+  if(!f.checkValidity()){f.reportValidity();return;}
+  const cuerpo='Solicitud de voluntariado%0D%0A%0D%0ANombre: '+encodeURIComponent(f.nombre.value)
+    +'%0D%0ATelefono: '+encodeURIComponent(f.telefono.value)
+    +'%0D%0ACorreo: '+encodeURIComponent(f.correo.value);
+  document.getElementById('vol-ok').style.display='block';
+  location.href='mailto:info@almuerzoinfantil.org?subject=Solicitud%20de%20voluntariado&'+cuerpo.replace(/^/,'body=');
+  f.reset();
+});
+
+// Newsletter: captura simple (nombre + correo). En WP se conecta a CF7/Mailchimp.
+document.getElementById('form-news').addEventListener('submit',ev=>{
+  ev.preventDefault();const f=ev.target;
+  if(!f.checkValidity()){f.reportValidity();return;}
+  f.style.display='none';
+  document.getElementById('news-ok').hidden=false;
+});
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["NGO","Organization"],
+      "@id": "https://almuerzoinfantil.org/#org",
+      "name": "Fundación Almuerzo Infantil",
+      "alternateName": "FAI",
+      "url": "https://almuerzoinfantil.org/",
+      "logo": "https://almuerzoinfantil.org/wp-content/uploads/2022/03/LogoR.png",
+      "description": "ONG dominicana sin fines de lucro que entrega semanalmente comidas cocidas y no cocidas a más de 500 niños, niñas, adolescentes y adultos mayores en situación de pobreza extrema en República Dominicana y Haití.",
+      "slogan": "Es mejor dar que recibir",
+      "email": "info@almuerzoinfantil.org",
+      "telephone": "+1-809-483-4771",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Avenida Central No. 47, sector Lucerna",
+        "addressLocality": "Santo Domingo Este",
+        "addressRegion": "Provincia Santo Domingo",
+        "addressCountry": "DO"
+      },
+      "areaServed": ["DO","HT"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-809-483-4771",
+        "contactType": "donor support",
+        "availableLanguage": ["es","en","fr"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/almuerzoinfantil",
+        "https://www.instagram.com/almuerzoinfantil"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://almuerzoinfantil.org/#website",
+      "url": "https://almuerzoinfantil.org/",
+      "name": "Fundación Almuerzo Infantil",
+      "inLanguage": "es-DO",
+      "publisher": {"@id": "https://almuerzoinfantil.org/#org"}
+    },
+    {
+      "@type": "DonateAction",
+      "@id": "https://almuerzoinfantil.org/#donate",
+      "name": "Donar a la Fundación Almuerzo Infantil",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://almuerzoinfantil.org/donations/donacion-solidaria-de-alimentos/"
+      },
+      "instrument": {
+        "@type": "FinancialService",
+        "name": "GiveWP",
+        "provider": {"@id": "https://almuerzoinfantil.org/#org"}
+      },
+      "object": {
+        "@type": "Cause",
+        "name": "Donación Solidaria de Alimentos",
+        "description": "Raciones de comidas cocidas y no cocidas para comunidades vulnerables de la República Dominicana.",
+        "monitoredStat": {
+          "@type": "MonetaryAmountDistribution",
+          "name": "Meta de recaudación",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
