@@ -387,3 +387,38 @@ footer a:hover{color:var(--sun)}
 .story a[href^="https://almuerzoinfantil.org"]::after{content:"\2197";margin-left:.35em;font-size:.8em;color:var(--muted)}
 .legend{font-size:.86rem;color:var(--muted);margin:0 0 1.4rem}
 .legend b{color:var(--ink)}
+/* ============ Paginas de causa y formas de donar ============ */
+.two-col{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+@media (max-width:900px){.two-col{grid-template-columns:1fr}}
+.two-col h2{font-size:1.3rem;margin-top:1.8rem}
+.two-col p{color:#28405f}
+.cover-flat{border-radius:var(--r-lg);overflow:hidden;margin:0 0 1.6rem;box-shadow:var(--shadow)}
+.cover-flat img{width:100%;display:block}
+.donate-side{position:sticky;top:86px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);box-shadow:var(--shadow);overflow:hidden}
+.donate-side h3{font-size:1.15rem;margin-bottom:.9rem}
+.side-alt{margin-top:1.2rem;display:grid;gap:.5rem;font-size:.92rem;border-top:1px solid var(--line);padding-top:1rem}
+.out-i{font-size:.85em;opacity:.85}
+.mini-list{display:grid;gap:.6rem;margin-top:.8rem}
+.mini-list a{display:flex;gap:.8rem;align-items:baseline;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:.8rem 1rem;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;transition:border-color .15s}
+.mini-list a:hover{border-color:var(--flag)}
+.mini-list time{margin-left:auto;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.ml-cat{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);white-space:nowrap}
+.ways{display:grid;gap:1.1rem}
+.way{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:1.4rem 1.5rem}
+@media (max-width:640px){.way{grid-template-columns:1fr}}
+.way-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;align-self:start}
+.way-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.way h2{font-size:1.2rem;margin-bottom:.35rem}
+.way p{font-size:.95rem;color:var(--muted)}
+.way-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem}
+.bank-list{display:grid;gap:.55rem;margin:.7rem 0}
+.bank-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  background:var(--mist);border-radius:var(--r-md);padding:.7rem 1rem}
+.copy{font-family:var(--display);font-weight:700;font-size:.92rem;background:var(--white);border:1px solid var(--line);
+  border-radius:99px;padding:.4em 1em;cursor:pointer;transition:.15s}
+.copy:hover{border-color:var(--flag);color:var(--flag-deep)}
+/* flecha global para todo enlace que sale del demo */
+a[href^="https://almuerzoinfantil.org"]::after{content:" \2197";font-size:.85em;opacity:.7}
+.menu a[href^="https://almuerzoinfantil.org"]::after{content:none}
